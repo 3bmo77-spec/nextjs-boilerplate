@@ -1,0 +1,254 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================================
+   خط ثمانية (Thmanyah Sans) — الخط الأساسي لمنصة سعي
+   ----------------------------------------------------------------------------
+   عائلة Thmanyah Sans الرسمية مضمّنة في public/fonts/ بصيغة woff2.
+   الأوزان المتوفّرة رسميًا: Light (300) · Regular (400) · Medium (500) ·
+   Bold (700) · Black (900). لا يوجد وزن ExtraBold (800) في العائلة، لذا نربط
+   وزن 800 (font-extrabold المستخدم في العناوين) بملف Black للحصول على ثِقل قوي.
+
+   الترخيص: راجع public/fonts/ (ملفات ترخيص ثمانية). الخط من إنتاج «ثمانية»
+   ومتاح عبر: https://font.thmanyah.com/
+
+   في حال إزالة الملفات، يستخدم الموقع خطوطًا احتياطية عربية تلقائيًا
+   (Tajawal / Segoe UI / system-ui) دون أي كسر في التصميم.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Thmanyah";
+  src: url("/fonts/thmanyahsans-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Thmanyah";
+  src: url("/fonts/thmanyahsans-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Thmanyah";
+  src: url("/fonts/thmanyahsans-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Thmanyah";
+  src: url("/fonts/thmanyahsans-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  /* لا يوجد ExtraBold رسمي — نربط 800 بملف Black لثِقل قوي في العناوين */
+  font-family: "Thmanyah";
+  src: url("/fonts/thmanyahsans-Black.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Thmanyah";
+  src: url("/fonts/thmanyahsans-Black.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ============================================================================
+   رموز التصميم (Design Tokens) — كل الألوان بصيغة HSL channels
+   لتسهيل إضافة الوضع الداكن لاحقًا عبر .dark
+   ========================================================================== */
+@layer base {
+  :root {
+    --font-thmanyah: "Thmanyah";
+
+    /* الأخضر الزمردي — هوية سعي */
+    --brand-50: 152 38% 96%;
+    --brand-100: 150 40% 90%;
+    --brand-200: 150 38% 80%;
+    --brand-300: 151 36% 66%;
+    --brand-400: 153 38% 50%;
+    --brand-500: 156 52% 38%;
+    --brand-600: 158 64% 30%;
+    --brand-700: 160 66% 24%;
+    --brand-800: 162 60% 18%;
+    --brand-900: 164 58% 13%;
+    --brand-950: 166 60% 9%;
+
+    /* الذهبي الناعم */
+    --gold-50: 44 60% 96%;
+    --gold-100: 43 64% 89%;
+    --gold-200: 42 62% 78%;
+    --gold-300: 40 58% 66%;
+    --gold-400: 38 54% 57%;
+    --gold-500: 36 48% 49%;
+    --gold-600: 34 50% 42%;
+    --gold-700: 32 48% 34%;
+
+    /* الفحمي — النصوص */
+    --ink: 165 22% 12%;
+    --ink-soft: 165 12% 30%;
+    --ink-muted: 160 8% 46%;
+
+    /* الخلفيات الكريمية والرمادية */
+    --sand: 44 30% 97%;
+    --sand-50: 45 36% 98%;
+    --sand-100: 42 24% 94%;
+    --sand-200: 40 18% 89%;
+
+    --background: 44 33% 98%;
+    --surface: 0 0% 100%;
+    --border: 40 16% 88%;
+
+    /* ألوان الحالات */
+    --success: 152 58% 36%;
+    --warning: 38 80% 50%;
+    --danger: 0 65% 51%;
+    --info: 205 70% 45%;
+  }
+
+  /* جاهزية الوضع الداكن — يمكن تفعيله لاحقًا بإضافة class="dark" على <html> */
+  .dark {
+    --ink: 44 30% 95%;
+    --ink-soft: 44 14% 78%;
+    --ink-muted: 44 8% 60%;
+    --background: 166 40% 7%;
+    --surface: 165 32% 11%;
+    --border: 165 20% 20%;
+    --sand: 165 30% 10%;
+    --sand-50: 165 28% 12%;
+    --sand-100: 165 24% 15%;
+    --sand-200: 165 20% 19%;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--ink));
+    font-family: var(--font-thmanyah), "Tajawal", "Segoe UI", Tahoma, system-ui,
+      sans-serif;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* تحسين عرض الأرقام والنصوص اللاتينية ضمن نص عربي */
+  :lang(en),
+  .ltr {
+    direction: ltr;
+  }
+}
+
+/* ============================================================================
+   أدوات مساعدة (Utilities) قابلة لإعادة الاستخدام
+   ========================================================================== */
+@layer components {
+  .container-app {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .card-surface {
+    @apply rounded-2xl border border-border bg-surface shadow-soft;
+  }
+
+  /* تدرّج فاخر للخلفيات البطلة */
+  .hero-gradient {
+    background: radial-gradient(
+        120% 120% at 85% 0%,
+        hsl(var(--brand-700) / 0.10) 0%,
+        transparent 45%
+      ),
+      radial-gradient(
+        90% 90% at 0% 100%,
+        hsl(var(--gold-400) / 0.10) 0%,
+        transparent 50%
+      ),
+      linear-gradient(180deg, hsl(var(--sand-50)) 0%, hsl(var(--background)) 100%);
+  }
+
+  .brand-gradient {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--brand-800)) 0%,
+      hsl(var(--brand-600)) 60%,
+      hsl(var(--brand-500)) 100%
+    );
+  }
+
+  .text-gradient-gold {
+    background: linear-gradient(
+      120deg,
+      hsl(var(--gold-600)),
+      hsl(var(--gold-400))
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* شبكة نقطية خفيفة للخلفيات */
+  .dotted-grid {
+    background-image: radial-gradient(
+      hsl(var(--ink) / 0.05) 1px,
+      transparent 1px
+    );
+    background-size: 22px 22px;
+  }
+
+  /* تأثير وميض لحالات التحميل */
+  .skeleton {
+    @apply relative overflow-hidden bg-sand-100;
+  }
+  .skeleton::after {
+    @apply absolute inset-0;
+    content: "";
+    background: linear-gradient(
+      90deg,
+      transparent,
+      hsl(var(--surface) / 0.6),
+      transparent
+    );
+    transform: translateX(100%);
+    animation: shimmer 1.5s infinite;
+  }
+}
+
+/* شريط تمرير أنيق */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--brand-700) / 0.25);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--brand-700) / 0.4);
+  background-clip: content-box;
+}
+
+/* تحديد النص بلون الهوية */
+::selection {
+  background: hsl(var(--brand-600) / 0.18);
+  color: hsl(var(--brand-900));
+}

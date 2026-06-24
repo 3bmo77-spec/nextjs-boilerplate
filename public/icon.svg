@@ -1,0 +1,27 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="سعي Saee">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#13503B"/>
+      <stop offset="1" stop-color="#0C3A2A"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="120" y1="150" x2="400" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EAD9A8"/>
+      <stop offset="1" stop-color="#C9A24B"/>
+    </linearGradient>
+  </defs>
+
+  <!-- خلفية بزوايا قابلة للقص (maskable) -->
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+
+  <!-- مسار سعي صاعد -->
+  <path d="M120 330 C 200 330, 230 250, 290 180 C 330 132, 370 120, 410 120"
+        fill="none" stroke="url(#gold)" stroke-width="26" stroke-linecap="round"/>
+  <path d="M348 120 H 410 V 182"
+        fill="none" stroke="url(#gold)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="120" cy="330" r="22" fill="url(#gold)"/>
+
+  <!-- اسم العلامة -->
+  <text x="256" y="430" text-anchor="middle"
+        font-family="Tajawal, 'Segoe UI', system-ui, sans-serif"
+        font-size="92" font-weight="800" fill="#FFFFFF">سعي</text>
+</svg>

@@ -105,7 +105,15 @@ export default function OpportunityDetailsPage({
           <QuickInfo
             icon={<Calendar className="h-4 w-4" />}
             label="آخر موعد"
-            value={formatDate(opp.deadline)}
+            value={
+              opp.comingSoon
+                ? opp.applyWindow
+                  ? `قريبًا · ${opp.applyWindow}`
+                  : "قريبًا"
+                : opp.rolling || !opp.deadline
+                ? opp.applyWindow || "حسب إعلان الجهة"
+                : formatDate(opp.deadline)
+            }
           />
           <QuickInfo
             icon={<Briefcase className="h-4 w-4" />}
@@ -130,7 +138,12 @@ export default function OpportunityDetailsPage({
         {/* الشارات + الأزرار */}
         <div className="mt-6 flex flex-wrap items-center gap-2">
           <VerificationBadge status={opp.verification} />
-          <DeadlineBadge deadline={opp.deadline} />
+          <DeadlineBadge
+            deadline={opp.deadline}
+            comingSoon={opp.comingSoon}
+            rolling={opp.rolling}
+            applyWindow={opp.applyWindow}
+          />
           {opp.stipend && (
             <span className="inline-flex items-center gap-1.5 rounded-full bg-gold-100 px-2.5 py-1 text-xs font-bold text-gold-700">
               <Wallet className="h-3.5 w-3.5" />
@@ -189,7 +202,9 @@ export default function OpportunityDetailsPage({
                   rel="noopener noreferrer"
                   size="lg"
                 >
-                  {opp.applyUrl
+                  {opp.comingSoon
+                    ? "تابع صفحة الإعلان الرسمية"
+                    : opp.applyUrl
                     ? "قدّم الآن — صفحة التقديم المباشرة"
                     : "التقديم عبر الرابط الرسمي"}
                   <ExternalLink className="h-4 w-4" />

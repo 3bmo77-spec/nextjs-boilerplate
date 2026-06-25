@@ -52,11 +52,18 @@ export default function DashboardPage() {
               أهلًا بعودتك 👋
             </p>
             <h1 className="mt-1 text-2xl font-extrabold sm:text-3xl">
-              {firstName}، لديك {excellent.length} فرص مناسبة جدًا اليوم
+              {firstName ? `${firstName}، ` : ""}
+              {excellent.length > 0
+                ? `لديك ${excellent.length} فرص مناسبة جدًا اليوم`
+                : "أكمل ملفك لنطابقك مع أنسب الفرص"}
             </h1>
-            <p className="mt-2 max-w-md text-sm text-white/80">
-              {profile.headline} · {profile.university}
-            </p>
+            {(profile.headline || profile.university) && (
+              <p className="mt-2 max-w-md text-sm text-white/80">
+                {[profile.headline, profile.university]
+                  .filter(Boolean)
+                  .join(" · ")}
+              </p>
+            )}
           </div>
           <ButtonLink
             href="/opportunities"

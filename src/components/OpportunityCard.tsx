@@ -77,7 +77,12 @@ export function OpportunityCard({
       {/* الشارات */}
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <VerificationBadge status={opportunity.verification} />
-        <DeadlineBadge deadline={opportunity.deadline} />
+        <DeadlineBadge
+          deadline={opportunity.deadline}
+          comingSoon={opportunity.comingSoon}
+          rolling={opportunity.rolling}
+          applyWindow={opportunity.applyWindow}
+        />
       </div>
 
       {/* الأزرار */}
@@ -98,7 +103,7 @@ export function OpportunityCard({
             size="sm"
             className="flex-1"
           >
-            قدّم الآن
+            {opportunity.comingSoon ? "تابع الإعلان" : "قدّم الآن"}
           </ButtonLink>
         ) : null}
         <SaveButton initialSaved={saved} size="sm" />

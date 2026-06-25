@@ -146,6 +146,11 @@ export interface Opportunity {
   endsWithEmployment: boolean;
   stipend?: string; // المكافأة/الراتب إن وُجد
   durationMonths?: number; // مدة التدريب إن وُجدت
+
+  // حالة الفتح
+  comingSoon?: boolean; // الفرصة لم تُفتح بعد — تُعرض بشارة «قريبًا»
+  applyWindow?: string; // نص ودّي عن موعد الفتح المتوقّع (مثل: «يُفتح سنويًا في يناير»)
+  rolling?: boolean; // تقديم مستمر/حسب إعلان الجهة (بلا موعد نهائي ثابت)
 }
 
 /* ------------------------------------------------------------------ */

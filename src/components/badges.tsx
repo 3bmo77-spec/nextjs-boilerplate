@@ -14,7 +14,7 @@ import type {
   VerificationStatus,
   ApplicationStatus,
 } from "@/lib/types";
-import { BadgeCheck, ShieldCheck, Clock, AlarmClock } from "lucide-react";
+import { BadgeCheck, ShieldCheck, Clock, AlarmClock, Hourglass } from "lucide-react";
 
 /** شارة نسبة المطابقة */
 export function MatchBadge({
@@ -61,8 +61,34 @@ export function VerificationBadge({
   );
 }
 
-/** شارة الموعد النهائي مع تلوين حسب القرب */
-export function DeadlineBadge({ deadline }: { deadline: string }) {
+/** شارة الموعد النهائي — تدعم «قريبًا» للفرص غير المفتوحة و«حسب الإعلان» للتقديم المستمر */
+export function DeadlineBadge({
+  deadline,
+  comingSoon = false,
+  rolling = false,
+  applyWindow,
+}: {
+  deadline: string;
+  comingSoon?: boolean;
+  rolling?: boolean;
+  applyWindow?: string;
+}) {
+  // قريبًا — لم يُفتح بعد
+  if (comingSoon) {
+    return (
+      <Badge className="bg-info/10 text-info ring-1 ring-info/20" icon={<Hourglass className="h-3.5 w-3.5" />}>
+        {applyWindow ? `قريبًا · ${applyWindow}` : "قريبًا"}
+      </Badge>
+    );
+  }
+  // تقديم مستمر / حسب إعلان الجهة (بلا موعد ثابت)
+  if (rolling || !deadline) {
+    return (
+      <Badge className="bg-sand-100 text-ink-soft" icon={<Clock className="h-3.5 w-3.5" />}>
+        {applyWindow || "حسب إعلان الجهة"}
+      </Badge>
+    );
+  }
   const d = daysUntil(deadline);
   const urgent = d >= 0 && d <= 5;
   const ended = d < 0;

@@ -19,11 +19,13 @@ export function PremiumHeader({ title }: { title?: string }) {
   const t = useT();
   const [openNotif, setOpenNotif] = useState(false);
   const unread = notifications.filter((n) => !n.read).length;
-  const initials = profile.fullName
-    .split(" ")
-    .map((w) => w[0])
-    .slice(0, 2)
-    .join("");
+  const initials =
+    profile.fullName
+      .split(" ")
+      .map((w) => w[0])
+      .slice(0, 2)
+      .join("") || "👤";
+  const firstName = profile.fullName.split(" ")[0] || t("nav.account");
 
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-background/85 backdrop-blur-lg">
@@ -103,7 +105,7 @@ export function PremiumHeader({ title }: { title?: string }) {
               {initials}
             </span>
             <span className="hidden text-sm font-bold text-ink sm:block">
-              {profile.fullName.split(" ")[0]}
+              {firstName}
             </span>
           </Link>
         </div>

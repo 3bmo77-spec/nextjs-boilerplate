@@ -13,18 +13,12 @@ import { ProgressBar } from "@/components/states";
 import { cn } from "@/lib/utils";
 import { useLocale } from "@/lib/i18n/locale";
 import { useLabels } from "@/lib/i18n/labels";
+import { useProfile } from "@/lib/profile-store";
+import { saudiCities } from "@/data/taxonomy";
 import type { DegreeLevel, OpportunityType } from "@/lib/types";
 
-const cities = ["الرياض", "جدة", "الدمام", "الجبيل", "الخبر", "الظهران", "تبوك"];
-const citiesEn: Record<string, string> = {
-  الرياض: "Riyadh",
-  جدة: "Jeddah",
-  الدمام: "Dammam",
-  الجبيل: "Jubail",
-  الخبر: "Khobar",
-  الظهران: "Dhahran",
-  تبوك: "Tabuk",
-};
+// نعرض أبرز المدن في خطوة التسجيل (والباقي متاح في الفلاتر)
+const onboardingCities = saudiCities.slice(0, 8);
 const interestTypes: OpportunityType[] = [
   "training",
   "tamheer",
@@ -44,14 +38,16 @@ export default function OnboardingPage() {
   const router = useRouter();
   const { t, lang } = useLocale();
   const L = useLabels();
+  const { updateProfile } = useProfile();
   const steps = [t("onb.step1"), t("onb.step2"), t("onb.step3")];
 
   const [step, setStep] = useState(0);
-  const [interests, setInterests] = useState<OpportunityType[]>(["training"]);
-  const [prefCities, setPrefCities] = useState<string[]>(["الرياض"]);
-  const [university, setUniversity] = useState(
-    "جامعة الملك فهد للبترول والمعادن"
-  );
+  const [interests, setInterests] = useState<OpportunityType[]>([]);
+  const [prefCities, setPrefCities] = useState<string[]>([]);
+  const [university, setUniversity] = useState("");
+  const [major, setMajor] = useState("");
+  const [degreeLevel, setDegreeLevel] = useState<DegreeLevel>("bachelor");
+  const [gpa, setGpa] = useState("");
   const [gpaScale, setGpaScale] = useState<4 | 5>(5);
 
   const progress = ((step + 1) / steps.length) * 100;
@@ -59,9 +55,28 @@ export default function OnboardingPage() {
   const BackIcon = lang === "ar" ? ArrowRight : ArrowLeft;
   const NextIcon = lang === "ar" ? ArrowLeft : ArrowRight;
 
+  /** يحفظ ما أدخله المستخدم في ملفه الفعلي ثم ينتقل للوحة */
+  function finishAndSave() {
+    updateProfile({
+      university: university.trim(),
+      major: major.trim(),
+      degreeLevel,
+      gpa: parseFloat(gpa) || 0,
+      gpaScale,
+      interests,
+      preferredCities: prefCities,
+      city: prefCities[0] ?? "",
+      headline:
+        major.trim().length > 0
+          ? `${L.degree(degreeLevel)} — ${major.trim()}`
+          : "",
+    });
+    router.push("/dashboard");
+  }
+
   function next() {
     if (step < steps.length - 1) setStep((s) => s + 1);
-    else router.push("/dashboard");
+    else finishAndSave();
   }
   function back() {
     if (step > 0) setStep((s) => s - 1);
@@ -118,11 +133,15 @@ export default function OnboardingPage() {
               <Field label={t("onb.major")} required>
                 <Input
                   placeholder={t("onb.majorPlaceholder")}
-                  defaultValue="الهندسة الكيميائية"
+                  value={major}
+                  onChange={(e) => setMajor(e.target.value)}
                 />
               </Field>
               <Field label={t("onb.degreeLevel")} required>
-                <Select defaultValue="bachelor">
+                <Select
+                  value={degreeLevel}
+                  onChange={(e) => setDegreeLevel(e.target.value as DegreeLevel)}
+                >
                   {degreeLevels.map((d) => (
                     <option key={d} value={d}>
                       {L.degree(d)}
@@ -138,7 +157,9 @@ export default function OnboardingPage() {
                       step="0.01"
                       min="0"
                       max={gpaScale}
-                      defaultValue="4.2"
+                      placeholder={gpaScale === 5 ? "4.50" : "3.60"}
+                      value={gpa}
+                      onChange={(e) => setGpa(e.target.value)}
                     />
                   </div>
                   <span className="shrink-0 text-sm font-bold text-ink-muted">
@@ -187,13 +208,13 @@ export default function OnboardingPage() {
                   {t("onb.prefCities")}
                 </span>
                 <div className="flex flex-wrap gap-2">
-                  {cities.map((c) => (
+                  {onboardingCities.map((c) => (
                     <Chip
-                      key={c}
-                      active={prefCities.includes(c)}
-                      onClick={() => toggle(prefCities, c, setPrefCities)}
+                      key={c.ar}
+                      active={prefCities.includes(c.ar)}
+                      onClick={() => toggle(prefCities, c.ar, setPrefCities)}
                     >
-                      {lang === "ar" ? c : citiesEn[c] ?? c}
+                      {lang === "ar" ? c.ar : c.en}
                     </Chip>
                   ))}
                 </div>

@@ -23,7 +23,7 @@ const SENIOR = /\b(senior|sr\.?|principal|staff|lead|director|head of|manager|vp
 const INTERN = /\b(intern|internship|co-?op|cooperative|trainee|summer)\b|تدريب|متدرّ?ب|صيف/i;
 const GRAD_PROGRAM = /\b(graduate program|graduate scheme|grad(uate)? rotational|early careers?|new ?grad)\b|برنامج.*خريج|تطوير الخريج/i;
 const TAMHEER = /\btamheer\b|تمهير/i;
-const ENTRY = /\b(entry[- ]?level|junior|jr\.?|associate|apprentice)\b|مبتدئ|حديث.?التخرّ?ج/i;
+const ENTRY = /\b(entry[- ]?level|junior|jr\.?|associate|apprentice|fresh ?grad)\b|مبتدئ|حديث.?التخرّ?ج/i;
 
 /** استنتاج نوع الفرصة من العنوان */
 export function classifyType(title: string, fallback: OpportunityType = "private"): OpportunityType {
@@ -31,7 +31,7 @@ export function classifyType(title: string, fallback: OpportunityType = "private
   if (TAMHEER.test(t)) return "tamheer";
   if (INTERN.test(t)) return "training";
   if (GRAD_PROGRAM.test(t)) return "graduate_program";
-  if (ENTRY.test(t)) return "entry_level";
+  if (ENTRY.test(t)) return "fresh_grad"; // حديثي التخرج / Entry Level مدمجان
   return fallback;
 }
 
@@ -62,7 +62,6 @@ export function isFreshGradFriendly(type: OpportunityType): boolean {
     "tamheer",
     "graduate_program",
     "fresh_grad",
-    "entry_level",
     "end_with_employment",
   ].includes(type);
 }

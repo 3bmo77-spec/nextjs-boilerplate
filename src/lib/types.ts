@@ -28,8 +28,7 @@ export type OpportunityType =
   | "training" // تدريب (تعاوني/صيفي) — مدمجان لعدم وجود فرق جوهري
   | "tamheer" // تمهير
   | "graduate_program" // برنامج تطوير الخريجين
-  | "fresh_grad" // وظيفة حديث تخرج
-  | "entry_level" // وظيفة Entry Level
+  | "fresh_grad" // وظيفة حديثي التخرج / Entry Level — مدمجان (لا فرق جوهري)
   | "end_with_employment" // برنامج منتهٍ بالتوظيف
   | "military_college" // كلية عسكرية
   | "military_job" // وظيفة عسكرية

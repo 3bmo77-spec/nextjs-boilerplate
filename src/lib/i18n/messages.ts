@@ -194,6 +194,10 @@ export const messages = {
   "landing.trustVerified": { ar: "فرص موثّقة المصدر", en: "Source-verified opportunities" },
   "landing.trustFree": { ar: "مجاني للباحثين", en: "Free for job seekers" },
   "landing.matchedForYou": { ar: "فرص مطابقة لك", en: "Matched for you" },
+  "landing.featuredOpps": { ar: "فرص مميّزة", en: "Featured opportunities" },
+  "landing.comingSoon": { ar: "قريبًا", en: "Coming soon" },
+  "opps.comingSoon": { ar: "قريبًا", en: "Coming soon" },
+  "opps.openSoon": { ar: "يُفتح قريبًا", en: "Opening soon" },
 
   "landing.statOpps": { ar: "فرصة مهنية", en: "career opportunities" },
   "landing.statOrgs": { ar: "جهة موثّقة", en: "verified employers" },

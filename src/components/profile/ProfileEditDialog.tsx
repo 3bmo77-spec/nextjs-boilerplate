@@ -36,7 +36,6 @@ const opportunityTypeKeys: OpportunityType[] = [
   "tamheer",
   "graduate_program",
   "fresh_grad",
-  "entry_level",
   "end_with_employment",
   "military_college",
   "military_job",

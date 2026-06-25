@@ -1,12 +1,6 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import {
-  opportunityTypeLabels,
-  sectorLabels,
-  degreeLevelLabels,
-  workModeLabels,
-} from "@/lib/labels";
 import type {
   OpportunityType,
   Sector,
@@ -14,6 +8,9 @@ import type {
   WorkMode,
 } from "@/lib/types";
 import { RotateCcw } from "lucide-react";
+import { useLocale } from "@/lib/i18n/locale";
+import { useLabels } from "@/lib/i18n/labels";
+import { saudiCities, majors as majorsList } from "@/data/taxonomy";
 
 export interface FilterState {
   city: string;
@@ -43,28 +40,42 @@ export const emptyFilters: FilterState = {
   highlyMatchedOnly: false,
 };
 
-const cities = [
-  "الرياض",
-  "جدة",
-  "الدمام",
-  "الجبيل",
-  "الخبر",
-  "الظهران",
-  "تبوك",
-  "أملج",
+const SECTOR_KEYS: Sector[] = [
+  "energy",
+  "petrochemicals",
+  "technology",
+  "banking",
+  "consulting",
+  "healthcare",
+  "defense",
+  "aviation",
+  "government",
+  "semi_government",
+  "pif",
+  "education",
+  "industry",
+  "logistics",
 ];
-
-const majors = [
-  "الهندسة الكيميائية",
-  "الهندسة الميكانيكية",
-  "الهندسة المدنية",
-  "علوم الحاسب",
-  "هندسة البرمجيات",
-  "المالية",
-  "إدارة الأعمال",
-  "الاقتصاد",
-  "علم البيانات",
+const TYPE_KEYS: OpportunityType[] = [
+  "training",
+  "tamheer",
+  "graduate_program",
+  "fresh_grad",
+  "end_with_employment",
+  "military_college",
+  "military_job",
+  "government",
+  "semi_government",
+  "private",
 ];
+const DEGREE_KEYS: DegreeLevel[] = [
+  "high_school",
+  "diploma",
+  "bachelor",
+  "master",
+  "phd",
+];
+const WORKMODE_KEYS: WorkMode[] = ["onsite", "remote", "hybrid"];
 
 export function FilterSidebar({
   filters,
@@ -75,6 +86,10 @@ export function FilterSidebar({
   onChange: (f: FilterState) => void;
   onReset: () => void;
 }) {
+  const { t, lang } = useLocale();
+  const L = useLabels();
+  const ar = lang === "ar";
+
   function set<K extends keyof FilterState>(key: K, value: FilterState[K]) {
     onChange({ ...filters, [key]: value });
   }
@@ -82,99 +97,87 @@ export function FilterSidebar({
   return (
     <div className="space-y-5">
       <div className="flex items-center justify-between">
-        <h3 className="text-base font-extrabold text-ink">تصفية النتائج</h3>
+        <h3 className="text-base font-extrabold text-ink">{t("opps.filters")}</h3>
         <button
           onClick={onReset}
           className="inline-flex items-center gap-1 text-xs font-bold text-ink-muted hover:text-brand-700"
         >
           <RotateCcw className="h-3.5 w-3.5" />
-          إعادة تعيين
+          {t("opps.clearFilters")}
         </button>
       </div>
 
       <Select
-        label="المدينة"
+        label={t("profile.city")}
         value={filters.city}
         onChange={(v) => set("city", v)}
-        options={cities.map((c) => ({ value: c, label: c }))}
-        placeholder="كل المدن"
+        options={saudiCities.map((c) => ({ value: c.ar, label: ar ? c.ar : c.en }))}
+        placeholder={ar ? "كل المدن" : "All cities"}
       />
 
       <Select
-        label="التخصص"
+        label={t("onb.major")}
         value={filters.major}
         onChange={(v) => set("major", v)}
-        options={majors.map((m) => ({ value: m, label: m }))}
-        placeholder="كل التخصصات"
+        options={majorsList.map((m) => ({ value: m.ar, label: ar ? m.ar : m.en }))}
+        placeholder={ar ? "كل التخصصات" : "All majors"}
       />
 
       <Select
-        label="نوع الفرصة"
+        label={ar ? "نوع الفرصة" : "Opportunity type"}
         value={filters.type}
         onChange={(v) => set("type", v as FilterState["type"])}
-        options={Object.entries(opportunityTypeLabels).map(([value, label]) => ({
-          value,
-          label,
-        }))}
-        placeholder="كل الأنواع"
+        options={TYPE_KEYS.map((value) => ({ value, label: L.oppType(value) }))}
+        placeholder={ar ? "كل الأنواع" : "All types"}
       />
 
       <Select
-        label="القطاع"
+        label={ar ? "القطاع" : "Sector"}
         value={filters.sector}
         onChange={(v) => set("sector", v as FilterState["sector"])}
-        options={Object.entries(sectorLabels).map(([value, label]) => ({
-          value,
-          label,
-        }))}
-        placeholder="كل القطاعات"
+        options={SECTOR_KEYS.map((value) => ({ value, label: L.sector(value) }))}
+        placeholder={ar ? "كل القطاعات" : "All sectors"}
       />
 
       <Select
-        label="المستوى الدراسي"
+        label={t("onb.degreeLevel")}
         value={filters.degree}
         onChange={(v) => set("degree", v as FilterState["degree"])}
-        options={Object.entries(degreeLevelLabels).map(([value, label]) => ({
-          value,
-          label,
-        }))}
-        placeholder="كل المستويات"
+        options={DEGREE_KEYS.map((value) => ({ value, label: L.degree(value) }))}
+        placeholder={ar ? "كل المستويات" : "All levels"}
       />
 
       <Select
-        label="نمط العمل"
+        label={ar ? "نمط العمل" : "Work mode"}
         value={filters.workMode}
         onChange={(v) => set("workMode", v as FilterState["workMode"])}
-        options={Object.entries(workModeLabels).map(([value, label]) => ({
-          value,
-          label,
-        }))}
-        placeholder="الكل"
+        options={WORKMODE_KEYS.map((value) => ({ value, label: L.workMode(value) }))}
+        placeholder={ar ? "الكل" : "All"}
       />
 
       <div className="space-y-2.5 border-t border-border pt-4">
         <Toggle
-          label="لا تتطلب خبرة"
+          label={ar ? "لا تتطلب خبرة" : "No experience required"}
           checked={filters.noExperience}
           onChange={(v) => set("noExperience", v)}
         />
         <Toggle
-          label="مناسبة لحديثي التخرج"
+          label={ar ? "مناسبة لحديثي التخرج" : "Fresh-grad friendly"}
           checked={filters.freshGrad}
           onChange={(v) => set("freshGrad", v)}
         />
         <Toggle
-          label="منتهية بالتوظيف"
+          label={ar ? "منتهية بالتوظيف" : "Ends with employment"}
           checked={filters.endsWithEmployment}
           onChange={(v) => set("endsWithEmployment", v)}
         />
         <Toggle
-          label="الموثّقة فقط"
+          label={ar ? "الموثّقة فقط" : "Verified only"}
           checked={filters.verifiedOnly}
           onChange={(v) => set("verifiedOnly", v)}
         />
         <Toggle
-          label="عالية المطابقة فقط"
+          label={ar ? "عالية المطابقة فقط" : "High match only"}
           checked={filters.highlyMatchedOnly}
           onChange={(v) => set("highlyMatchedOnly", v)}
         />

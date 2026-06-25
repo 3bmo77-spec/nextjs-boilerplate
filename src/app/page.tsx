@@ -22,30 +22,27 @@ import { PublicHeader } from "@/components/layout/PublicHeader";
 import { Footer } from "@/components/layout/Footer";
 import { Reveal } from "@/components/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
-import { MatchBadge, VerificationBadge } from "@/components/badges";
+import { VerificationBadge } from "@/components/badges";
 import { OrgLogo } from "@/components/OrgLogo";
 import { Tag } from "@/components/ui/Badge";
-import { rankOpportunities } from "@/lib/matching";
 import { publishedOpportunities } from "@/data/opportunities";
-import { sampleCandidate } from "@/data/profile";
 import { getOrganization } from "@/data/organizations";
 import { formatNumber } from "@/lib/utils";
 import { useLocale } from "@/lib/i18n/locale";
 import { useLabels } from "@/lib/i18n/labels";
-import type { OpportunityType, MatchResult } from "@/lib/types";
+import type { OpportunityType } from "@/lib/types";
 
-type Ranked = { opportunity: (typeof publishedOpportunities)[number]; match: MatchResult }[];
+// فرص العرض في الهبوط: المميّزة أولًا (بلا افتراض أي ملف مستخدم)
+const featuredOpps = (() => {
+  const f = publishedOpportunities.filter((o) => o.featured);
+  return (f.length >= 3 ? f : publishedOpportunities).slice(0, 3);
+})();
 
 export default function LandingPage() {
-  const topMatches = rankOpportunities(
-    sampleCandidate,
-    publishedOpportunities
-  ).slice(0, 3);
-
   return (
     <div className="min-h-screen">
       <PublicHeader />
-      <Hero topMatches={topMatches} />
+      <Hero />
       <Stats />
       <Features />
       <Categories />
@@ -63,7 +60,7 @@ function useFwdIcon(): LucideIcon {
 }
 
 /* ----------------------------- Hero ----------------------------- */
-function Hero({ topMatches }: { topMatches: Ranked }) {
+function Hero() {
   const { t } = useLocale();
   const L = useLabels();
   const Fwd = useFwdIcon();
@@ -119,14 +116,11 @@ function Hero({ topMatches }: { topMatches: Ranked }) {
           <Reveal className="rounded-3xl border border-border bg-surface/80 p-4 shadow-lift backdrop-blur sm:p-5">
             <div className="mb-3 flex items-center justify-between px-1">
               <span className="text-sm font-extrabold text-ink">
-                {t("landing.matchedForYou")}
-              </span>
-              <span className="text-xs font-bold text-brand-700">
-                {sampleCandidate.major}
+                {t("landing.featuredOpps")}
               </span>
             </div>
             <div className="space-y-3">
-              {topMatches.map(({ opportunity, match }, i) => {
+              {featuredOpps.map((opportunity, i) => {
                 const org = getOrganization(opportunity.organizationId);
                 return (
                   <Reveal
@@ -134,29 +128,22 @@ function Hero({ topMatches }: { topMatches: Ranked }) {
                     delay={0.1 * (i + 1)}
                     className="rounded-2xl border border-border bg-surface p-4 shadow-soft"
                   >
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="flex items-start gap-3">
-                        {org && (
-                          <OrgLogo
-                            text={org.logoText}
-                            color={org.brandColor}
-                            size="sm"
-                          />
-                        )}
-                        <div>
-                          <p className="text-sm font-extrabold text-ink">
-                            {opportunity.title}
-                          </p>
-                          <p className="mt-0.5 text-xs text-ink-muted">
-                            {org?.name} · {opportunity.city}
-                          </p>
-                        </div>
+                    <div className="flex items-start gap-3">
+                      {org && (
+                        <OrgLogo
+                          text={org.logoText}
+                          color={org.brandColor}
+                          size="sm"
+                        />
+                      )}
+                      <div className="min-w-0">
+                        <p className="text-sm font-extrabold text-ink">
+                          {opportunity.title}
+                        </p>
+                        <p className="mt-0.5 text-xs text-ink-muted">
+                          {org?.name} · {opportunity.city}
+                        </p>
                       </div>
-                      <MatchBadge
-                        percentage={match.matchPercentage}
-                        label={match.matchLabel}
-                        size="sm"
-                      />
                     </div>
                     <div className="mt-3 flex items-center gap-2">
                       <Tag>{L.oppType(opportunity.type)}</Tag>

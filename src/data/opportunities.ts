@@ -470,9 +470,9 @@ export const opportunities: Opportunity[] = [
   },
   {
     id: "opp-tadawul-entry",
-    title: "محلل مالي — Entry Level",
+    title: "محلل مالي — حديثي التخرج (Entry Level)",
     organizationId: "org-tadawul",
-    type: "entry_level",
+    type: "fresh_grad",
     sector: "banking",
     city: "الرياض",
     workMode: "onsite",

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { LocaleProvider } from "@/lib/i18n/locale";
+import { ProfileProvider } from "@/lib/profile-store";
 
 export const metadata: Metadata = {
   title: {
@@ -54,7 +55,9 @@ export default function RootLayout({
   return (
     <html lang="ar" dir="rtl">
       <body>
-        <LocaleProvider>{children}</LocaleProvider>
+        <LocaleProvider>
+          <ProfileProvider>{children}</ProfileProvider>
+        </LocaleProvider>
       </body>
     </html>
   );

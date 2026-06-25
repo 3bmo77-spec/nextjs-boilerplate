@@ -1,64 +1,41 @@
 import type { CandidateProfile, RecruiterProfile } from "@/lib/types";
 
 /**
- * ملف تجريبي للباحث عن فرصة — يُستخدم كحالة افتراضية في الـ MVP.
- * في الإنتاج يُستبدل ببيانات المستخدم من قاعدة البيانات / المصادقة.
+ * الملف الافتراضي للباحث عن فرصة — ملف فارغ ومحايد (بلا هوية مفترَضة).
+ * كل مستخدم يملأ بياناته بنفسه عبر التسجيل أو تعديل الملف. لا نفترض اسمًا
+ * أو سيرة ذاتية أو روابط لأي شخص. في الإنتاج يُستبدل ببيانات المستخدم
+ * الحقيقية من قاعدة البيانات بعد المصادقة.
  */
-export const sampleCandidate: CandidateProfile = {
-  userId: "user-1",
-  fullName: "ريم العتيبي",
-  headline: "طالبة هندسة كيميائية — السنة الرابعة",
-  city: "الدمام",
-  preferredCities: ["الدمام", "الجبيل", "الخبر"],
-  university: "جامعة الملك فهد للبترول والمعادن",
-  major: "الهندسة الكيميائية",
+export const emptyCandidate: CandidateProfile = {
+  userId: "guest",
+  fullName: "",
+  headline: "",
+  city: "",
+  preferredCities: [],
+  university: "",
+  major: "",
   degreeLevel: "bachelor",
-  gpa: 4.2,
+  gpa: 0,
   gpaScale: 5,
-  graduationDate: "2027-01-15",
-  availabilityDate: "2026-07-01",
-  interests: ["training", "graduate_program"],
-  skills: [
-    "تحليل البيانات",
-    "السلامة الصناعية",
-    "Excel",
-    "إدارة المشاريع",
-    "العمل الجماعي",
-  ],
+  graduationDate: "",
+  availabilityDate: "",
+  interests: [],
+  skills: [],
   languages: [
     { name: "العربية", level: "native" },
-    { name: "الإنجليزية", level: "intermediate" },
+    { name: "الإنجليزية", level: "none" },
   ],
-  projects: [
-    {
-      name: "مشروع تحسين كفاءة وحدة تقطير",
-      description: "مشروع تخرّج لمحاكاة وتحسين استهلاك الطاقة في وحدة تقطير.",
-    },
-  ],
-  certifications: [
-    { name: "أساسيات السلامة الصناعية", issuer: "OSHA" },
-    { name: "تحليل البيانات بـ Excel", issuer: "Coursera" },
-  ],
-  experience: [
-    {
-      title: "متدربة صيفية",
-      org: "شركة بتروكيماويات محلية",
-      period: "صيف 2025 (شهرين)",
-    },
-  ],
-  cv: {
-    fileName: "Reem-CV.pdf",
-    fileType: "pdf",
-    sizeKb: 248,
-    uploadedAt: "2026-06-20",
-  },
-  links: [
-    { label: "LinkedIn", url: "https://linkedin.com/in/example" },
-    { label: "GitHub", url: "https://github.com/example" },
-  ],
-  trainingRequirements:
-    "تتطلب الجامعة تدريبًا تعاونيًا لا تقل مدته عن 28 أسبوعًا مع خطاب رسمي.",
+  projects: [],
+  certifications: [],
+  experience: [],
+  links: [],
 };
+
+/**
+ * نُبقي تصدير sampleCandidate كاسم بديل للملف الفارغ حفاظًا على التوافق
+ * مع المكوّنات التي تستورده (الهبوط/اللوحة)، لكنه الآن ملف محايد فارغ.
+ */
+export const sampleCandidate: CandidateProfile = emptyCandidate;
 
 export const sampleRecruiter: RecruiterProfile = {
   userId: "user-2",
